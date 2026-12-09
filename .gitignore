@@ -1,0 +1,26 @@
+# Dependensi dan cache
+node_modules/
+__pycache__/
+*.pyc
+.cache/
+.pytest_cache/
+
+# Rahasia dan konfigurasi lokal
+.env
+.env.*
+
+# Hasil tes Playwright dan log
+test-results/
+playwright-report/
+*.log
+
+# Video kamera palsu untuk tes (besar)
+*.y4m
+*.mjpeg
+
+# Editor dan sistem operasi
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store

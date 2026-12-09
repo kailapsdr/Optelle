@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K10 Pemeriksaan warna dan kontras satu mata</title>
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-screen="screen-home">
+
+<header id="topbar" class="topbar">
+  <span class="mark"><svg viewBox="0 0 28 20" aria-hidden="true"><path d="M2 10h8M6 6v8" class="mk-fix"/><ellipse cx="20" cy="10" rx="5" ry="7" class="mk-blind"/><circle cx="20" cy="10" r="2.2" class="mk-probe"/></svg>K10</span>
+  <span id="topbar-step" class="topbar-step"></span>
+</header>
+
+<!-- ============ BERANDA ============ -->
+<main id="screen-home" class="screen">
+  <section class="hero wrap">
+    <div class="hero-text reveal">
+      <p class="kicker">Pemeriksaan mandiri untuk satu mata</p>
+      <h1 class="display">Tes warna dan kontras, dijaga oleh bintik buta.</h1>
+      <p class="lead">Periksa kemampuan matamu membedakan warna dan melihat benda yang samar, langsung dari layar laptop. Aplikasi juga memastikan tesnya benar-benar dikerjakan dengan satu mata.</p>
+      <div class="hero-cta">
+        <button type="button" class="btn btn-primary btn-big" data-go="setup">Mulai</button>
+        <button type="button" class="btn btn-ghost" data-go="history">Riwayat</button>
+      </div>
+      <p id="fast-flag" class="flag" hidden>Mode cepat aktif. Jangan dipakai untuk mengambil data.</p>
+    </div>
+    <div class="hero-art reveal" aria-hidden="true">
+      <canvas id="art-plate" class="art-plate"></canvas>
+      <div class="art-chart">
+        <span class="art-chart-k">Pelli-Robson</span>
+        <div class="art-letters"><span>K</span><span>D</span><span>R</span><span>H</span><span>S</span><span>V</span><span>O</span><span>N</span><span>Z</span></div>
+      </div>
+      <div class="art-field">
+        <svg viewBox="0 0 220 120">
+          <path d="M18 60h20M28 50v20" class="sv-fix"/>
+          <ellipse cx="168" cy="64" rx="26" ry="36" class="sv-blind"/>
+          <circle cx="168" cy="64" r="6" class="sv-probe"/>
+          <circle cx="112" cy="64" r="6" class="sv-control"/>
+          <path d="M28 108h140" class="sv-axis"/><path d="M28 103v10M168 103v10" class="sv-axis"/>
+        </svg>
+        <span>Probe di 15,5°</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="how">
+    <div class="wrap">
+      <h2 class="h2 reveal">Apa saja yang diperiksa</h2>
+      <p class="sec-lead reveal">Dua tes penglihatan yang biasa dipakai dokter mata, ditambah satu pengaman yang berjalan di sela keduanya.</p>
+      <div class="how-grid">
+        <article class="how-card c-sage reveal">
+          <canvas id="art-plate-2" class="how-art plate-sm"></canvas>
+          <p class="how-tag">Tes Ishihara</p>
+          <h3>Tes buta warna</h3>
+          <p>Memeriksa apakah matamu bisa membedakan warna. Kamu akan melihat lingkaran berisi titik-titik warna dengan angka di dalamnya. Orang dengan buta warna merah-hijau atau biru-kuning sulit atau tidak bisa membaca angka itu.</p>
+        </article>
+        <article class="how-card c-mustard reveal">
+          <div class="how-art ramp"><span>C</span><span>H</span><span>N</span><span>R</span><span>Z</span><span>V</span></div>
+          <p class="how-tag">Tes Pelli-Robson</p>
+          <h3>Tes sensitivitas kontras</h3>
+          <p>Memeriksa seberapa samar sebuah benda masih bisa kamu lihat. Ini berbeda dari tes huruf biasa: kemampuan ini dipakai untuk mengenali wajah di tempat redup, melihat anak tangga, atau menyetir saat berkabut.</p>
+        </article>
+        <article class="how-card c-coral reveal">
+          <svg class="how-art" viewBox="0 0 220 100"><path d="M18 50h20M28 40v20" class="sv-fix"/><ellipse cx="168" cy="50" rx="24" ry="34" class="sv-blind"/><circle cx="168" cy="50" r="6" class="sv-probe"/><circle cx="112" cy="50" r="6" class="sv-control"/></svg>
+          <p class="how-tag">Probe bintik buta</p>
+          <h3>Pengaman satu mata</h3>
+          <p>Memastikan mata sebelah benar-benar tertutup selama tes. Titik merah berkedip di bintik buta mata yang diuji. Kalau kamu bisa melihatnya, berarti mata sebelah ikut melihat, dan hasil tes ditandai tidak valid.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="blind wrap">
+    <figure class="blind-art reveal" aria-hidden="true">
+      <svg viewBox="0 0 440 300">
+        <circle cx="200" cy="150" r="128" class="fd-retina"/>
+        <path d="M300 150 C 250 90, 180 70, 110 72" class="fd-vessel"/>
+        <path d="M300 150 C 250 210, 180 230, 110 228" class="fd-vessel"/>
+        <path d="M300 150 C 270 120, 240 110, 200 112" class="fd-vessel thin"/>
+        <path d="M300 150 C 270 180, 240 190, 200 188" class="fd-vessel thin"/>
+        <path d="M300 150 C 300 100, 290 60, 270 34" class="fd-vessel thin"/>
+        <path d="M300 150 C 300 200, 290 240, 270 266" class="fd-vessel thin"/>
+        <circle cx="300" cy="150" r="24" class="fd-disc"/>
+        <circle cx="180" cy="150" r="10" class="fd-fovea"/>
+        <path d="M180 150 L300 150" class="fd-dim"/>
+        <text x="240" y="142" text-anchor="middle" class="fd-num">15,5°</text>
+        <path d="M180 162 L150 262" class="fd-lead"/><text x="150" y="282" text-anchor="middle" class="fd-label">titik tatap</text>
+        <path d="M312 170 L360 262" class="fd-lead"/><text x="360" y="282" text-anchor="middle" class="fd-label">bintik buta</text>
+      </svg>
+    </figure>
+    <div class="blind-text reveal">
+      <h2 class="h2">Kenapa bintik buta?</h2>
+      <p>Setiap mata punya satu titik kecil yang tidak bisa melihat. Di situ saraf penglihatan keluar dari mata, jadi tidak ada sel penangkap cahaya. Letaknya sekitar 15,5° di samping titik yang sedang kamu tatap.</p>
+      <p>Titik yang jatuh di bintik buta mata kanan tidak terlihat oleh mata kanan, tapi tetap terlihat oleh mata kiri. Jadi kalau kamu melihat titik itu saat mata kiri seharusnya tertutup, aplikasi tahu ada yang tidak beres. Tanpa kamera, tanpa alat tambahan.</p>
+    </div>
+  </section>
+
+  <section class="flow">
+    <div class="wrap">
+      <h2 class="h2 reveal">Alur pemeriksaan</h2>
+      <ol class="flow-list">
+        <li class="reveal"><span class="flow-n">1</span><h3>Atur dan kalibrasi</h3><p>Pilih mata dan tes, lalu cocokkan ukuran layar dengan kartu dan ukur jarak duduk.</p></li>
+        <li class="reveal"><span class="flow-n">2</span><h3>Cari bintik buta</h3><p>Titik hitam bergerak pelan. Tekan spasi saat titik itu hilang dari pandangan.</p></li>
+        <li class="reveal"><span class="flow-n">3</span><h3>Kerjakan dua tes</h3><p>Baca angka di pelat warna, lalu huruf yang makin pudar. Di sela item, perhatikan titik berkedip.</p></li>
+        <li class="reveal"><span class="flow-n">4</span><h3>Lihat hasil</h3><p>Skor tiap mata muncul bersama status valid atau tidaknya, dan bisa diunduh.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="wrap cta-inner reveal">
+      <div>
+        <h2 class="h2">Siap memeriksa?</h2>
+        <ul class="needs">
+          <li><i class="n-card"></i>Kartu KTP atau ATM untuk mengukur layar</li>
+          <li><i class="n-ruler"></i>Penggaris atau meteran untuk jarak duduk</li>
+          <li><i class="n-time"></i>Sekitar 4 menit untuk tiap mata</li>
+        </ul>
+      </div>
+      <button type="button" class="btn btn-light btn-big" data-go="setup">Mulai</button>
+    </div>
+    <p class="wrap fine light">Pelat dan huruf dibuat sendiri dengan prinsip Ishihara dan Pelli-Robson. Hasil tes bukan diagnosis klinis.</p>
+  </section>
+</main>
+
+<!-- ============ PENGATURAN PEMERIKSAAN ============ -->
+<main id="screen-setup" class="screen" hidden>
+  <section class="page-head wrap">
+    <h1 class="title">Atur pemeriksaan</h1>
+    <p class="lead">Pilih siapa yang diperiksa, mata mana, dan tes apa. Pilihan ini ikut tercatat di hasil.</p>
+  </section>
+  <div class="wrap setup-grid">
+    <form id="home-form" class="setup-card">
+      <div class="field">
+        <label class="field-k" for="participant">Kode peserta</label>
+        <input id="participant" name="participant" type="text" value="P01" maxlength="40" autocomplete="off" class="text-input">
+      </div>
+      <fieldset class="field">
+        <legend class="field-k">Kondisi</legend>
+        <div class="chips">
+          <label><input type="radio" name="condition" value="tertutup" checked><span>Mata sebelah ditutup</span></label>
+          <label><input type="radio" name="condition" value="dibuka"><span>Uji kelayakan: mata sebelah dibuka</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="field">
+        <legend class="field-k">Mata</legend>
+        <div class="chips">
+          <label><input type="radio" name="eyes" value="both" checked><span>Kanan, lalu kiri</span></label>
+          <label><input type="radio" name="eyes" value="right"><span>Kanan</span></label>
+          <label><input type="radio" name="eyes" value="left"><span>Kiri</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="field">
+        <legend class="field-k">Tes</legend>
+        <div class="chips">
+          <label><input type="radio" name="tests" value="both" checked><span>Buta warna dan kontras</span></label>
+          <label><input type="radio" name="tests" value="ishihara"><span>Buta warna saja (Ishihara)</span></label>
+          <label><input type="radio" name="tests" value="pelli"><span>Kontras saja (Pelli-Robson)</span></label>
+        </div>
+      </fieldset>
+      <div class="setup-foot">
+        <label class="toggle"><input type="checkbox" name="fullscreen" checked><span></span>Layar penuh</label>
+        <div class="row">
+          <button type="button" class="btn btn-ghost" data-go="home">Kembali</button>
+          <button type="submit" class="btn btn-primary">Lanjut ke kalibrasi</button>
+        </div>
+      </div>
+    </form>
+    <aside class="setup-side">
+      <h2>Yang perlu disiapkan</h2>
+      <ul class="needs">
+        <li><i class="n-card"></i>Kartu KTP atau ATM untuk mengukur layar</li>
+        <li><i class="n-ruler"></i>Penggaris atau meteran untuk jarak duduk</li>
+        <li><i class="n-time"></i>Sekitar 4 menit untuk tiap mata</li>
+      </ul>
+      <p class="side-note">Uji kelayakan dipakai tim untuk menguji aplikasi: mata sebelah sengaja dibuka, dan aplikasi seharusnya menandai tesnya tidak valid.</p>
+    </aside>
+  </div>
+</main>
+
+<!-- ============ KALIBRASI ============ -->
+<main id="screen-calib" class="screen" hidden>
+  <section class="page-head wrap">
+    <h1 class="title">Kalibrasi</h1>
+    <p class="lead">Dua angka menentukan letak bintik buta di layarmu: ukuran asli layar dan jarak dudukmu.</p>
+  </section>
+
+  <div class="wrap calib">
+    <section class="panel-card" id="calib-size">
+      <div class="pc-head"><span class="num">1</span><h2>Ukuran layar</h2>
+        <div class="seg" role="tablist">
+          <button type="button" class="tab active" data-method="card" role="tab">Kartu</button>
+          <button type="button" class="tab" data-method="ruler" role="tab">Penggaris</button>
+        </div>
+      </div>
+      <div id="method-card">
+        <p class="hint">Tempelkan kartu di pojok kiri atas kotak, lalu geser sampai tepinya pas dengan kartu.</p>
+        <div class="card-stage"><div id="card-box"><i class="cb-chip"></i><i class="cb-line"></i><i class="cb-line short"></i></div></div>
+        <input id="card-slider" type="range" min="120" max="900" value="323" step="1" aria-label="Ukuran kotak kartu">
+      </div>
+      <div id="method-ruler" hidden>
+        <p class="hint">Ukur garis ini dengan penggaris, lalu isi panjangnya.</p>
+        <div id="ruler-line"></div>
+        <label class="num-field"><input id="ruler-mm" type="number" min="10" max="500" step="0.5" placeholder="0"><span>mm</span></label>
+      </div>
+    </section>
+
+    <section class="panel-card" id="calib-dist">
+      <div class="pc-head"><span class="num">2</span><h2>Jarak duduk</h2></div>
+      <div class="dist-grid">
+        <div>
+          <p class="hint">Ukur dari mata ke layar, lalu atur angkanya.</p>
+          <div class="stepper">
+            <button type="button" class="step-btn" data-step="-1" aria-label="Kurangi 1 cm">−</button>
+            <label class="big-num"><input id="distance-cm" type="number" min="25" max="80" step="1" value="40"><span>cm</span></label>
+            <button type="button" class="step-btn" data-step="1" aria-label="Tambah 1 cm">+</button>
+          </div>
+          <p id="calib-info" class="status-line"></p>
+        </div>
+        <figure class="dist-art" aria-hidden="true">
+          <svg viewBox="0 0 320 150">
+            <circle cx="40" cy="70" r="22" class="da-head"/><circle cx="52" cy="64" r="4" class="da-eye"/>
+            <rect x="270" y="24" width="10" height="96" rx="2" class="da-screen"/><rect x="262" y="120" width="26" height="6" rx="2" class="da-screen"/>
+            <path d="M58 64 L268 64" class="da-ray"/>
+            <path d="M58 100 L268 100" class="da-dim"/><path d="M58 92v16M268 92v16" class="da-dim"/>
+            <text id="da-label" x="163" y="92" text-anchor="middle" class="da-label">40 cm</text>
+            <circle cx="268" cy="38" r="4" class="da-probe"/>
+            <path d="M58 64 L268 38" class="da-ray soft"/>
+          </svg>
+        </figure>
+      </div>
+      <details class="more">
+        <summary>Rincian ukuran</summary>
+        <dl class="spec">
+          <div><dt>Skala</dt><dd id="spec-scale">–</dd></div>
+          <div><dt>Lebar jendela</dt><dd id="spec-width">–</dd></div>
+          <div><dt>Tanda + ke bintik buta</dt><dd id="spec-x">–</dd></div>
+          <div><dt>Ruang di layar</dt><dd id="spec-fit">–</dd></div>
+        </dl>
+      </details>
+    </section>
+
+    <section class="panel-card tint-teal" id="cam-card">
+      <div class="pc-head"><span class="num">3</span><h2>Kamera</h2><span class="tag">opsional</span></div>
+      <p class="hint">Kamera memperingatkan kalau kamu terlalu dekat atau terlalu jauh selama tes. Gambar hanya diproses di perangkat ini, tidak direkam atau disimpan.</p>
+      <div class="cam">
+        <div class="cam-preview" id="cam-preview" hidden>
+          <video id="cam-video" muted playsinline></video>
+          <canvas id="cam-overlay"></canvas>
+        </div>
+        <div class="cam-side">
+          <div id="cam-readout" class="cam-readout" hidden></div>
+          <p id="cam-status" class="status-line">Kamera mati.</p>
+          <div class="row">
+            <button type="button" id="cam-start" class="btn btn-line">Nyalakan kamera</button>
+            <button type="button" id="cam-lock" class="btn btn-line" disabled>Kunci jarak</button>
+            <button type="button" id="cam-stop" class="btn btn-ghost" hidden>Matikan</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="calib-foot">
+      <button type="button" id="fullscreen-btn" class="btn btn-ghost">Layar penuh</button>
+      <button type="button" id="calib-next" class="btn btn-primary">Lanjut ke pemeriksaan</button>
+    </div>
+  </div>
+</main>
+
+<!-- ============ INSTRUKSI ============ -->
+<main id="screen-instruct" class="screen" hidden>
+  <div class="wrap"><div id="instruct-timeline" class="timeline"></div></div>
+  <section class="instruct wrap">
+    <div class="instruct-art" id="instruct-art"></div>
+    <div class="instruct-main">
+      <p class="instruct-step"></p>
+      <h2 class="title"></h2>
+      <div class="instruct-body"></div>
+      <div class="row">
+        <button type="button" id="instruct-next" class="btn btn-primary">Lanjut</button>
+        <button type="button" id="instruct-alt" class="btn btn-ghost" hidden></button>
+        <span class="kbd-hint">atau tekan Enter</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ AREA TES (kanvas stimulus) ============ -->
+<section id="screen-test" class="screen" hidden>
+  <canvas id="stage"></canvas>
+  <div id="tapzone"></div>
+  <div id="procedure" class="procedure-tag"></div>
+  <div id="hud"></div>
+  <div id="progress"></div>
+  <div id="panel" class="panel" hidden></div>
+</section>
+
+<!-- ============ HASIL ============ -->
+<main id="screen-results" class="screen" hidden>
+  <section class="report-band">
+    <div class="wrap report-top">
+      <div>
+        <p class="kicker light">Laporan pemeriksaan</p>
+        <h1 class="title light">Hasil</h1>
+        <div id="results-meta" class="meta-chips"></div>
+      </div>
+      <div class="row">
+        <button type="button" class="btn btn-light" data-go="home">Pemeriksaan baru</button>
+        <button type="button" id="res-csv" class="btn btn-ghost light">Unduh CSV</button>
+        <button type="button" id="res-json" class="btn btn-ghost light">Unduh JSON</button>
+        <button type="button" class="btn btn-ghost light" data-go="history">Riwayat</button>
+      </div>
+    </div>
+  </section>
+  <div id="results-body" class="wrap"></div>
+</main>
+
+<!-- ============ RIWAYAT ============ -->
+<main id="screen-history" class="screen" hidden>
+  <section class="report-band">
+    <div class="wrap report-top">
+      <div>
+        <p class="kicker light">Data di browser ini</p>
+        <h1 class="title light">Riwayat</h1>
+      </div>
+      <div class="row">
+        <button type="button" class="btn btn-light" data-go="home">Beranda</button>
+        <button type="button" id="hist-csv" class="btn btn-ghost light">Unduh semua (CSV)</button>
+        <button type="button" id="hist-json" class="btn btn-ghost light">Unduh semua (JSON)</button>
+        <button type="button" id="hist-clear" class="btn btn-ghost light danger">Hapus semua</button>
+      </div>
+    </div>
+  </section>
+  <div id="history-body" class="wrap"></div>
+</main>
+
+<div id="toast" hidden></div>
+<!-- Indikator jarak kamera (tampil hanya saat sesi berjalan dan kamera dipakai) -->
+<div id="dist-indicator" class="dist-ind" hidden></div>
+<div id="dist-warning" class="dist-warn" hidden></div>
+
+<!-- Logika inti (bisa diuji di Node) -->
+<script src="js/core/util.js"></script>
+<script src="js/core/config.js"></script>
+<script src="js/core/geometry.js"></script>
+<script src="js/core/mapping.js"></script>
+<script src="js/core/probes.js"></script>
+<script src="js/core/quality.js"></script>
+<script src="js/core/ishihara.js"></script>
+<script src="js/core/pelli.js"></script>
+<script src="js/core/distance.js"></script>
+<!-- Deteksi wajah untuk pemantauan jarak (opsional) -->
+<script src="js/vision/lbp-cascade-data.js"></script>
+<script src="js/vision/face-detector.js"></script>
+<!-- UI per modul -->
+<script src="js/ui/common.js"></script>
+<script src="js/ui/camera.js"></script>
+<script src="js/ui/calibration.js"></script>
+<script src="js/ui/blindspot.js"></script>
+<script src="js/ui/ishihara-test.js"></script>
+<script src="js/ui/pelli-test.js"></script>
+<script src="js/ui/results.js"></script>
+<script src="js/ui/illustrations.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

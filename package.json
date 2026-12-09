@@ -1,0 +1,10 @@
+{
+  "name": "k10-verifikasi-bintik-buta",
+  "version": "1.0.0",
+  "description": "Prototipe web offline: tes Ishihara dan Pelli-Robson dengan verifikasi oklusi berbasis bintik buta",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/unit.test.js",
+    "test:e2e": "python tests/e2e_simulasi.py"
+  }
+}
